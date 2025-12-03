@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statut du personnel des ORMVA</title>
+    <style>
+        :root {
+            --header-bg: #1c8adb;
+            --main-title-bg: #c5e0dc;
+            --chapter-bg: #e8ede7;
+            --chapter-bg-hover: #dbe0d9;
+            --text-color: #333;
+            --primary-color: #0056b3;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #2962ff, #26c6da);
+          color: white;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 12px 16px;
+    font-weight: bold;
+    font-size: 20px;
+        }
+
+        .header-title {
+            font-size: 1.7em;
+            font-weight: bold;
+       }
+
+        .menu-icon {
+            font-size: 2em;
+            cursor: pointer;
+        }
+        /* Bouton menu */
+/* Menu latéral */
+.side-menu {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: #007BFF;
+  overflow-x: hidden;
+  transition: 0.3s;
+  padding-top: 60px;
+  z-index: 1000;
+}
+
+.side-menu a {
+  padding: 10px 20px;
+  text-decoration: none;
+  color: white;
+  display: block;
+  transition: 0.3s;
+}
+
+.side-menu a:hover {
+  background-color: #0056b3;
+}
+
+        #searchInput {
+            width: 250px;
+            padding: 10px 15px;
+            font-size: 1em;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            transition: width 0.3s;
+        }
+        #searchInput:focus {
+            outline: none;
+            border-color: #fff;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+        }
+        .chapters-title {
+    margin: 16px;
+    background-color:  #c4d8d7;
+    padding: 20px;
+    border-radius: 24px;
+    font-weight: 900;
+    color: #28273f;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    gap: 10px;
+    
+        }
+
+        .titre-section {
+            margin-bottom: 20px;
+        }
+
+        .chapter-header {
+            background-color: #c9cfc3;
+            padding: 20px 20px;
+            cursor: pointer;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .chapter-header:hover {
+            background-color: var(--chapter-bg-hover);
+        }
+        .chapter-header h2 {
+            margin: 0;
+            font-size: 1.1em;
+            color: var(--text-color);
+            font-weight: 500;
+            flex-grow: 1;
+        }
+        .chapter-header .arrow {
+            font-size: 1.2em;
+            transition: transform 0.3s;
+            font-weight: bold;
+            color: #555;
+        }
+        .chapter-header.active .arrow {
+            transform: rotate(90deg);
+        }
+
+        .article-container {
+            display: none;
+            padding: 15px 20px 5px 35px;
+            border-left: 3px solid var(--header-bg);
+            margin-left: 20px;
+            margin-top: 5px;
+        }
+        .article-block {
+            margin-bottom: 25px;
+        }
+        .article-block h3 {
+            color: var(--primary-color);
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        .article-block ul { padding-left: 20px; }
+        
+        table {
+            width: 100%; border-collapse: collapse; margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #ccc; padding: 10px; text-align: left;
+        }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+        <!-- Menu caché -->
+<div class="side-menu" id="sideMenu">
+  <a href="index.html">Accueil</a>
+  <a href="https://nadiaoubari.github.io/ORMVA" target="_blank">Lien externe</a>
+  <a href="file:///C:/Users/hp%20x360/Documents/STATUT%20.pdf" target="_blank">Télécharger PDF</a>
+</div>
+        <div class="header-title">Statut du personnel des ORMVA</div>
+        <input type="text" id="searchInput" placeholder="Rechercher...">
+    </header>
+
+    <div class="container">
+        <div class="chapters-title">Les Chapitres</div>
+
+        <!-- ACCORDION START -->
+
+        <div class="titre-section">
+            <div class="chapter-header">
+                <span class="arrow">></span>
+                <h2>Première Chapitre : Dispositions Générales</h2>
+            </div>
+            <div class="article-container">
+                <div class="article-block"><h3>Article 1</h3><p>Le présent statut fixe les conditions de recrutement, de rémunération et d'avancement ainsi que les droits et obligations du personnel des Offices Régionaux de Mise en Valeur Agricole « ORMVA ».</p></div>
+                <div class="article-block"><h3>Article 2</h3><p>Le personnel des ORMVA comprend :</p><ul><li>Les agents recrutés par ses soins conformément à son statut du personnel ;</li><li>Les fonctionnaires en service détaché conformément à la législation en vigueur ;</li><li>Du personnel des établissements publics détaché auprès de l'Office conformément à l'article 6 ci-dessous;</li><li>Les agents contractuels.</li></ul></div>
+                <div class="article-block"><h3>Article 3</h3><p>Le personnel statutaire des ORMVA est constitué des corps ci-après :</p><ul><li>Les médecins et médecins vétérinaires soumis au décret n° 2.99.651 du 25 joumada I
+1420 (6 octobre 1997) portant statut particulier du corps des médecins, pharmaciens et
+chirurgiens-dentistes tel qu'il a été modifié et complété ;
+s</li><li> les ingénieurs et les architectes soumis au décret n° 2.11.471 du 15 chaoual 1432 (14
+septembre 2011) portant statut particulier du corps interministériel des ingénieurs et
+des architectes tel qu'il a été modifié et complété ;
+</li><li> les administrateurs soumis au décret n° 2.06.377 du 20 kaäda 1431 (29 octobre 2010)
+portant statut particulier du corps interministériel des administrateurs ;
+</li><li>les techniciens soumis au décret n° 2.05.72 du 29 chaoual 1426 (2 décembre 2005)
+portant statut particulier du corps interministériel des techniciens ;
+</li><li> Les infirmiers et les techniciens de santé soumis au décret n° 2-17-535 du 7 moharrem
+1439 (28 septembre 2017) portant statut particulier du corps interministériel des
+infirmiers et des techniciens de santé ;
+</li><li> les rédacteurs soumis au décret n° 2.10.454 du 20 kaäda 1431 (29 octobre 2010) portant
+statut particulier du corps interministériel des rédacteurs ;
+</li><li> les agents soumis au décret n° 2.10.452 du 20 kaäda 1431 (29 octobre 2010) portant
+statut particulier du corps interministériel des adjoints techniques ;
+</li><li>les agents soumis au décret n° 2.10.453 du 20 kaäda 1431 (29 octobre 2010) portant
+statut particulier du corps interministériel des adjoints administratifs.
+</li></ul></div>
+                <div class="article-block"><h3>Article 4</h3><p>Toute modification des dispositions des textes juridiques et réglementaires auxquels fait référence le présent statut est automatiquement étendue aux agents statutaires des ORMVA.</p></div>
+                <div class="article-block"><h3>Article 5</h3><p>Peuvent être détachés auprès des ORMVA, des fonctionnaires des administrations publiques et des collectivités territoriales appartenant aux cadres visés à l'article 3 ci-dessus conformément à la législation en vigueur.</p></div>
+                <div class="article-block"><h3>Article 6</h3><p>Peuvent également être détachés auprès des ORMVA, des agents relevant d'autres
+établissements publics, pour occuper un poste vacant de responsabilité et ce, en vertu de la
+loi organique n° 02.12 relative aux nominations aux emplois supérieurs en application des
+article 49 et 92 de la constitution ou conformément à la circulaire du chef du gouvernement
+n° 7/2013 en date du 29 avril 2013 relative à la nomination dans les postes de responsabilité
+dans les établissements publics.
+</p></div>
+                <div class="article-block"><h3>Article 7</h3><p>Les ORMVA peuvent procéder au recrutement de personnel contractuel justifiant d'une
+formation diplômante supérieure (Bac + 5) et d'une expérience intéressant son activité dans
+la limite de 2 agents par Office.
+Les contrats conclus pour une durée d'un an renouvelable par tacite reconduction, ne
+deviennent définitifs qu'après visa du Ministère de l'Economie et des Finances (Direction du
+Budget)
+Les recrutements susmentionnés peuvent être effectués même si les candidats ne remplissent
+pas la condition d'âge prévue par l'article 8 ci-dessous sans toutefois dépasser la limite d'âge
+d'admission à la retraite conformément aux textes législatifs en vigueur.
+Les conditions d'emploi et de rémunération du personnel contractuel sont définies dans les contrats
+susvisés.</p></div>
+            </div>
+        </div>
+        
+        <div class="titre-section">
+            <div class="chapter-header">
+                <span class="arrow">></span>
+                <h2>Chapitre II : Recrutement</h2>
+            </div>
+            <div class="article-container">
+                <div class="article-block">
+                <div class="article-block">
+                    <h3>Article 8</h3><p>  Tout candidat (e) à un emploi aux ORMVA doit remplir les conditions suivantes :<br>
+• Etre de nationalité marocaine, âgé de 18 ans au moins à 40 ans au plus. Toutefois, la
+limite d'âge est fixée à 45 ans pour les agents classés aux échelles 10 et plus ;<br>
+• Ne pas avoir fait l'objet d'une condamnation à une peine afflictive ou infamante, jouir de
+ses droits civiques et être de bonne moralité ;<br>
+• Ne pas être inscrit au casier central disciplinaire des administrations publiques ;
+• Justifier du niveau d'instruction requis pour l'emploi ;<br>
+• Remplir les conditions d'aptitude physique nécessaires pour le poste à pourvoir et être
+indemne de toute maladie mentale ou contagieuse. Ces conditions doivent être
+constatées par un médecin agréé par l'Office concerné ou un médecin du Ministère de la
+santé ;<br>
+• Ne pas avoir été indemnisé par une administration publique, établissement public,
+société d'Etat ou filiale publique, dans le cadre de départ volontaire, sauf à procéder au
+remboursement du montant de l'indemnité à son cadre d'origine.<br>
+• Sans préjudice des poursuites judiciaires prévues par la législation en vigueur, toute
+fausse déclaration, lors de la constitution du dossier de recrutement, peut entraîner le
+congédiement de l'agent concerné sans préavis ni indemnité.</li></ul></div>
+                <div class="article-block"><h3>Article 9</h3><p>Le recrutement des agents statutaires s'effectue conformément à la législation en vigueur dans la fonction publique dans la limite des postes vacants inscrits au budget de chaque Office.</p></div>
+            <div class="article-block"><h3>Article 10</h3><p>l'Office concerné au 1er échelon de l'échelle, du grade ou du cadre considéré.
+Il est soumis en matière de stage et de titularisation aux dispositions en vigueur dans la
+fonction publique.<br>
+Dans le cas où l'agent nouvellement recruté a une expérience professionnelle, il peut sur
+appréciation du Directeur de l'Office et après titularisation, être classé à l'échelon
+correspondant au nombre d'années d'expérience suivant le rythme moyen.<br>
+Pour bénéficier de ce reclassement, l'intéressé doit fournir les documents justifiant son
+expérience par les attestations de travail, l'affiliation à la CNSS au titre des années
+déclarées ou fournir les pièces justifiant son exercice à titre libéral (patente, déclaration
+d'impôts, etc....).<br>
+TITRE IIL: Droits et Obligations</p></div>
+         </div>
+        </div>
+
+        <div class="titre-section">
+            <div class="chapter-header">
+                <span class="arrow">></span>
+                <h2>Chapitre III : Droits et Obligations</h2>
+            </div>
+            <div class="article-container">
+              
+                <div class="article-block"><h3>Article 11</h3><p>L'agent de l'ORMVA a droit :
+• à la rémunération qui correspond à son grade ;
+• à l'avancement d'échelle et d'échelon ;
+• au perfectionnement professionnel et à la formation continue ;
+• à la couverture des risques d'accidents de travail et de maladies professionnelles ;
+• au bénéfice d'un régime de prévoyance sociale (maladie, invalidité, retraite, capital
+décès,...) ;
+• à la protection de l'Office contre les menaces, attaques, outrages, injures ou
+diffamations dont il peut être l'objet à l'occasion de l'exercice de ses fonctions.
+L'ORMVA répare éventuellement, conformément à la réglementation en vigueur, le
+préjudice qui en résulte ;
+• à l'exercice des droits syndicaux conformément à la réglementation en vigueur.</p></li></ul></div>
+                <div class="article-block"><h3>Article 12</h3><p>Sous peine des sanctions disciplinaires prévues par le présent statut, l'agent en activité à
+l'ORMVA est tenu durant l'exercice de ses fonctions de respecter les obligations suivantes :<br>
+• La bonne exécution des tâches qui lui sont assignées dans le cadre de ses
+attributions ;<br>
+• La discipline et le respect des chefs hiérarchiques ;<br>
+• Le respect des horaires de travail ;<br>
+• Le secret professionnel. Il est interdit à tout agent de publier ou communiquer sans
+autorisation du Directeur, sous une forme quelconque et à qui ce soit, un document
+ou une information provenant, des services de l'Office des travaux poursuivis par
+lui, des résultats de ces travaux ou de leur interprétation et dont l'intéressé n'a pu
+avoir connaissance qu'à l'occasion de l'exercice de ses fonctions à l'ORMVA ;<br>
+6<br>
+Direction<br>
+du Budget<br>
+Finances<br>
+• L'interdiction d'exercer une activité privée lucrative ou d'avoir des intérêts soit
+directement soit par personne interposée en relation avec l'Office de nature à
+compromettre son indépendance.</p></div>
+            </div>
+        </div>
+
+        <div class="titre-section">
+            <div class="chapter-header">
+                <span class="arrow">></span>
+                <h2>Chapitre IV : Rémunération</h2>
+            </div>
+            <div class="article-container">
+                <div class="article-block"><h3>Article 13</h3><p>Le personnel soumis au présent statut bénéficie, à indice et grade égal, de la même rémunération que les fonctionnaires de l'Etat.</p></div>
+                <div class="article-block"><h3>Article 14</h3><p>Le régime des allocations familiales, des indemnités occasionnelles, de frais de transport, des indemnités de déplacementdes indemnités kilométriques et des heures supplémentaires, est
+celui prévu par la réglementation en vigueur au profit du personnel de l'Etat.</p></div>
+                <div class="article-block"><h3>Article 15</h3><p>Les agents statutaires des ORMVA et les agents détachés, ne bénéficiant pas de logement de
+l'Office, bénéficient d'une indemnité de logement mensuelle brute fixée comme suit :
+• Echelles 6 à 9:800 DH ;
+• Echelles 10 et plus : 1.000 DH.</p></div>
+                <div class="article-block"><h3>Article 16</h3><p>Le personnel des ORMVA (statutaire et détaché) ne bénéficiant pas de transport du personnel
+de l'Office ou de l'indemnité de vélomoteur ou de l'indemnité de voiture prévues dans le
+présent statut, bénéficie d'une indemnité mensuelle nette de transport de 500 DH
+Les opérateurs des stations de pompage bénéficient de l'indemnité susvisée au montant de
+700 DH.</p></div>
+                <div class="article-block"><h3>Article 17</h3><p>dépenses et des recettes de l'ORMVA, elle est fixée à un pour mille des sommes payées ou
+encaissées.<br>
+Elle est octroyée dans la limite d'un minimum de 3.000 DH net par an et d'un maximum de
+6.000 DH nets par an pour les régisseurs et dans la limite d'un minimum de 1.800 DH/ an et
+d'un maximum de 3.600 DH/ an pour les régisseurs suppléants.<br>
+Les intéressés ne doivent pas percevoir des sommes pour des produits autres que ceux
+énumérés à l'acte constitutif de la régie, sous peine d'être exposés aux poursuites
+disciplinaires et pénales prévus par la législation en vigueur.<br>
+Le cumul des indemnités de caisse en faveur des agents remplissant à la fois des fonctions de
+régisseurs de dépenses et de recettes, est autorisé.</p></div>
+                <div class="article-block"><h3>Article 18</h3><p>Les responsables des ORMVA, nommés dans les postes prévus dans les organigrammes de ces
+établissements tels qu'approuvés par le Ministère de l'Economie et des Finances et
+conformément à la circulaire du Chef du Gouvernement n° 7/2013 relative aux nominations
+lans les postes de responsabilité dans les établissements publics, bénéficient des indemnité:<br>
+liées à l'exercice de leurs fonctions ainsi qu'il suit :<br></p>
+                    <table>
+                        <thead><tr><th>Poste occupé</th><th>Indemnité de fonction mensuelle brute</th><th>Indemnité de voiture mensuelle nette</th></tr></thead>
+                        <tbody>
+                            <tr><td>Chef de Département</td><td>2.250 DH</td><td>2.500 DH</td></tr>
+                            <tr><td>Chef de Service</td><td>1.300 DH</td><td>1.250 DH</td></tr>
+                            <tr><td>Chef d'Arrondissement</td><td>1.300 DH</td><td>1.250 DH</td></tr>
+                            <tr><td>Chef de Subdivision</td><td>1.300 DH</td><td>1.250 DH</td></tr>
+                            <tr><td>Chef de bureau, du CGR, du CDA...</td><td>700 DH</td><td></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="article-block"><h3>Article 19</h3><p>Une indemnité de vélomoteur d'un montant mensuel net de 1.000 DH est allouée aux agents des ORMVA assurant la distribution de l'eau d'irrigation...</p></div>
+                <div class="article-block"><h3>Article 20</h3><p>Les agents statutaires et détachés bénéficient d'une prime annuelle de rendement servie au
+mois de juin et d'une prime annuelle de performance servie au mois de décembre.<br>
+a Prime annuelle de rendement servie au mois de juin :<br>
+Le montant de cette prime varie entre 1 mois à 2,5 mois du salaire mensuel brut, dans
+la limite d'une enveloppe fixée à 12,5% de la masse salariale globale de l'Office concerné
+effectivement servie du 1er juillet au 30 juin.<br>
+b Prime annuelle de performance servie au mois de décembre :<br>
+Le montant de cette prime varie entre 1 mois à 2,5 mois du salaire mensuel brut, dans
+la limite d'une enveloppe fixée à 12,5% de la masse salariale globale de l'Office concerné
+effectivement servie du 1er janvier au 31 décembre.<br>
+Les salaires mensuels bruts, pris comme base pour le calcul de la prime annuelle de
+rendement et de la prime annuelle de performance, se composent des éléments fixes et
+pe acier este des atie pour heures supplime aires, de ladentes de
+déplacement et des indemnités kilométriques.
+du Budget
+8
+Finances<br>
+En cas de cessation de fonction d'un agent, ces primes peuvent être<br> accordées sur
+appréciation du Directeur, au prorata de la période travaillée.
+L'attribution de la prime annuelle de rendement et de la prime annuelle de performance, tient
+compte de la note attribuée à l'agent suite à son évaluation conformément aux dispositions du
+présent statut.<br>
+Les modalités et critères d'attribution de cette prime sont fixés par une note du Directeur de
+l'Office.</p></div>
+            </div>
+        </div>
+
+        <div class="titre-section">
+            <div class="chapter-header">
+                <span class="arrow">></span>
+                <h2>Chapitre V : Evaluation, Notation et Avancement</h2>
+            </div>
+            <div class="article-container">
+                <div class="article-block"><h3>Article 21</h3><p>L'évaluation et la notation des agents des ORMVA s'effectuent conformément aux dispositions
+du décret n° 2.05.1367 du 29 chaoual 1426 (2 décembre 2005) fixant la procédure de notation
+et d'évaluation des fonctionnaires des administrations publiques.</p></div>
+                <div class="article-block"><h3>Article 22</h3><p>L'avancement d'échelon et de grade s'effectue conformément à la réglementation en vigueur dans la fonction publique.</p></div>
+                <div class="article-block"><h3>Article 23</h3><p>Le fonctionnaire détaché auprès de l'Office est noté dans les mêmes conditions que le
+personnel statutaire.<br>
+Sa note professionnelle est adressée annuellement, à son administration d'origine pour sa
+prise en compte au titre de ses avancements statutaires.<br>
+Le fonctionnaire détaché ne peut ni figurer aux tableaux de promotion par voie du choix, ni
+participer aux examens et concours pour la promotion interne organisé par l'Office concerné
+au profit du personnel statutaire.<br>
+A l'occasion de tout avancement d'échelon ou de grade du fonctionnaire détaché dans son
+administration d'origine, l'ORMVA procédera à la régularisation de la situation administrative
+de l'intéressé sur la base d'une copie conforme de l'arrêté concrétisant cette mesure, dûment
+visé par les services du contrôle financier.<br>
+Les dispositions de cet article s'appliquent également aux responsables détachés d'autres
+établissements publics auprès de l'Office et la régularisation de leurs situations
+administratives se fait sur la base des décisions concrétisant leurs avancements dans leurs
+cadres d'origine.<br>
+du Budget<br>
+9</p></div>
+            </div>
+        </div>
+
+        <div class="titre-section">
+            <div class="chapter-header">
+                <span class="arrow">></span>
+                <h2>Chapitre VI : Activité-Congés</h2>
+            </div>
+            <div class="article-container">
+                <div class="article-block"><h3>Article 24</h3><p>Les horaires de travail sont arrêtés conformément au décret n° 2-05-916 du 20 juillet 2005
+relatif aux jours et aux horaires de travail dans les administrations publiques et les
+collectivités locales, tel qu'il a été complété et modifié.<br>
+Toutefois, le Directeur peut arrêter des horaires spécifiques pour certaines entités de l'Office
+suivant des modalités et des conditions spécifiques.<br>
+Les jours fériés, chômés et payés sont ceux fixés par la législation en vigueur dans les
+administrations publiques.<br>
+Les agents qui ne peuvent, pour des raisons de service, bénéficier de ces jours fériés, ont le
+droit soit d'être payés selon le barème des indemnités pour heures supplémentaires, soit
+obtenir un repos compensateur.</p></div>
+                <div class="article-block"><h3>Article 25</h3><p>L'agent en activité a droit, à un congé annuel conformément à la législation en vigueur.<br>
+Le Directeur conserve toute liberté pour échelonner les congés et peut fixer, compte tenu des
+besoins de service, la date de départ en congé administratif.<br>
+Les agents ayant des enfants scolarisés ont la priorité pour le choix de la période de congé.</p></div>
+                <div class="article-block"><h3>Article 26</h3><p>Les congés exceptionnels ou permissions d'absence peuvent être accordés à plein traitement
+et sans qu'ils ne rentrent en ligne de compte dans le calcul des congés réguliers aux agents :<br>
+• Le pèlerinage aux lieux saints de l'islam et ce, conformément aux dispositions du décret
+n° 2-05-01 du 18 chaoual 1427 (10 Novembre 2006) relatif à l'organisation de
+l'accomplissement du pèlerinage par les fonctionnaires et agents de l'Etat ;<br>
+• L'exercice d'un mandat représentatif, lorsque ce mandat ne permet pas, en raison de sa
+nature ou de sa durée, de placer l'agent concerné en position de détachement.<br>
+• Ce congé exceptionnel est accordé dans les conditions fixées par les lois organiques n°
+111.14 relative aux régions, 112.14 relative aux provinces et préfectures et 113.14
+relative aux collectivités ;<br>
+• 10 jours pour le mariage de l'agent sur présentation d'une copie de l'acte de mariage. Ce
+congé n'est accordé qu'une fois durant la carrière, sauf en cas de veuvage ;
+congen pou<br>
+• 3 jours pour le mariage d'un enfant ;<br>
+• 2 jours pour la circoncision d'un enfant ;<br>
+• 3 jours pour le décès du conjoint, d'un descendant ou d'un ascendant ;<br>
+• 2 jours pour le décès d'un frère ou d'une sœur ;<br>
+• 2 jours pour l'hospitalisation du conjoint, d'un enfant ou d'un parent;<br>
+• 1 jour pour le déménagement et 2 jours en cas déménagement suite à une mutation.<br>
+Les congés exceptionnels sont accordés au moment de l'événement et ne sauraient être
+reportés.
+A l'exception du pèlerinage et de l'exercice d'un mandat représentatif, la durée cumulée des autres autorisations d'absence payées ne doit, 
+en aucun cas, excéder 10 jours par an.
+</p></div>
+                <div class="article-block"><h3>Article 27</h3><p>Pour bénéficier de ces congés exceptionnels, l'agent devra fournir toutes les justifications
+nécessaires dont l'appréciation est du ressort exclusif et discrétionnaire du Directeur ou des
+responsables de l'Office ayant reçu délégation de pouvoir à cet effet.
+</p></div>
+                <div class="article-block"><h3>Article 28</h3><p>En cas d'absence injustifiée pendant une durée de deux jours ouvrables, l'agent concerné doit
+être mis en demeure de réintégrer son poste dans les 08 jours qui suivent la notification qui
+lui en est faite.
+Passé ce délai, si l'intéressé n'a pas repris son service ou n'a pas justifié son absence, il est
+considéré en état d'abandon de poste, et dans ce cas les mesures disciplinaires à prendre sont
+ceux appliquées aux fonctionnaires de l'Etat.
+</p></div>
+                <div class="article-block"><h3>Article 29</h3><p>Le personnel des ORMVA bénéficie de congés de maternité, de paternité et de kafala et
+d'autorisations d'absence pour l'allaitement conformément à la législation en vigueur dans les
+administrations publiques.</p></div>
+                <div class="article-block"><h3>Article 30</h3><p>En cas de maladie, accident ou blessures dûment constatés mettant l'agent dans l'incapacité d'exercer ses fonctions, il est de droit mis en congé.</p></div>
+                <div class="article-block"><h3>Article 31</h3><p>Toute demande de congé pour maladie doit être appuyée, dans la limite des trois jours
+ouvrables suivant l'interruption du service, d'un certificat établi par un médecin
+régulièrement inscrit au tableau de l'ordre des médecins et indiquant la durée pendant
+laquelle l'agent est dans l'impossibilité d'exercer ses fonctions.
+Dans tous les cas, il peut être procédé à des contre-visites.</p></div>
+                <div class="article-block"><h3>Article 32</h3><p>La durée du congé de maladie ordinaire pour un agent titulaire ne peut, au cours d'une année,
+excéder six mois dont trois mois à plein traitement et trois mois à demi-traitement avec
+maintien de la totalité des prestations familiales.
+L'agent ayant obtenu, au cours de douze mois consécutifs d'activité, des congés de maladie par
+intermittence de six mois et qui ne peut, à l'expiration du dernier congé, reprendre son service
+est soit mis en disponibilité d'office soit, s'il est reconnu définitivement inapte, mis à la retraite
+ou licencié s'il n'a pas droit à pension.
+Toutefois, si la maladie provient d'un acte de dévouement dans l'intérêt public ou pour sauver
+la vie d'une personne en danger ou provient d'un accident survenu dans l'exercice ou à
+l'occasion de l'exercice de ses fonctions, l'agent perçoit l'intégralité de son traitement jusqu'à
+ce qu'il soit en mesure de reprendre son service.</p></div>
+                <div class="article-block"><h3>Article 33</h3><p>Le personnel des ORMVA bénéficie de congés de maladies de moyenne durée et de longue
+durée dans les mêmes conditions et selon les mêmes procédures en vigueur dans les
+administrations publiques.
+</p></div>
+                <div class="article-block"><h3>Article 34</h3><p>Les agents stagiaires peuvent bénéficier des congés de maladie ordinaire, dans la limite de
+quatre mois au cours d'une année, dont deux mois à plein traitement et deux mois à demi-
+t r a i t e m e n t .
+En cas de maladie de longue durée, l'agent stagiaire a droit au paiement de son salaire,
+pendant la durée de l'incapacité de travail dans la limite de trois mois à plein traitement et
+trois mois à demi-traitement, avec maintien de la totalité des allocations familiales.
+Au bout de six mois de maladie, tout agent stagiaire qui ne peut reprendre son service est
+licencié avec une indemnité égale à un mois de salaire.
+Si l'agent stagiaire est guéri dans la limite des six mois susvisés, et s'il est reconnu de nouveau
+apte à reprendre son service, il est repris en stage, celui-ci doit être dûment complété, mais la
+durée d'absence ne lui sera pas comptée pour la durée du stage.</p></div>
+            </div>
+        </div>
+        
+        <div class="titre-section">
+            <div class="chapter-header">
+                <span class="arrow">></span>
+                <h2>Chapitre VII : Protection sociale</h2>
+            </div>
+            <div class="article-container">
+                <div class="article-block"><h3>Article 35</h3><p>Le personnel des ORMVA en activité bénéficie d'une protection contre les risques d'accidents
+de travail et des maladies professionnelles conformément à la législation en vigueur.</p></div>
+                <div class="article-block"><h3>Article 36</h3><p>Les agents statutaires sont soumis en matière de pension au régime collectif d'allocation de
+retraite institué par le dahir portant loi n° 1.77.226 du 20 chaoual 1397 (4 octobre 1977).
+</p></div>
+                <div class="article-block"><h3>Article 37</h3><p>Le personnel des ORMVA est affilié à l'Assurance Maladie Obligatoire conformément à la
+législation en vigueur.</p></div>
+                <div class="article-block"><h3>Article 38</h3><p>Les ORMVA sont tenus, en cas de décès d'un agent, de servir aux ayants droit, un capital décès,
+conformément au décret n° 2-98-500 du 1er février 1999 relatif au régime du capital décès.
+</p></div>
+            </div>
+        </div>
+        <div class="titre-section">
+            <div class="chapter-header">
+                <span class="arrow">></span>
+                <h2>Chapitre VIII : Position administratives</h2>
+            </div>
+            <div class="article-container">
+                <div class="article-block"><h3>Article 39</h3><p>Les agents des ORMVA sont placés dans l'une des positions administratives suivantes :
+en activité ;
+en position de détachement ;
+mis en disponibilité ;
+en congé sans solde ;
+sous les drapeaux.</p></div>
+                 <div class="article-block"><h3>Article 40</h3><p>Un agent est réputé en activité lorsque, régulièrement titulaire d'un poste, il exerce
+effectivement les fonctions de l'un des emplois correspondants à ce poste.
+Il est considéré comme étant en activité, pendant la durée des congés de maladie, des congés
+administratifs et exceptionnels et des congés de maternité, de paternité et de la kafala.
+</p></div>
+                  <div class="article-block"><h3>Article 41</h3><p>L'agent titulaire des ORMVA nommé dans un emploi supérieur en vertu de la loi organique n°
+02.12 relative aux nominations aux emplois supérieurs en application des articles 49 et 92 de
+la constitution ou appelé à exercer la fonction de membre de cabinet ministériel, est mis en
+position de détachement d'office auprès de l'administration ou de l'établissement public
+concerné.
+Il garde son droit à l'avancement à l'Office.
+Il continue d'être affilié au Régime Collectif d'Allocation de Retraite.
+La part patronale est supportée par l'administration ou l'établissement d'accueil.
+Une fois, il est mis fin aux fonctions de l'intéressé, il est réintégré immédiatement dans son
+cadre d'origine.
+A défaut de poste vacant correspondant à sa situation statutaire, l'intéressé est réintégré, en
+surnombre par décision du Directeur de l'Office visée par le Ministère chargé des finances. Le
+surnombre ainsi créé doit être résorbé à la première vacance venant budgétairement à
+s'ouvrir dans le cadre considéré.</p></div>
+                   <div class="article-block"><h3>Article 42</h3><p>L'agent titulaire des ORMVA, nommé dans un poste de responsabilité dans un autre
+établissement public, conformément à la circulaire du chef du gouvernement n° 7/2013
+susmentionnée, peut sur sa demande et après accord du Directeur, être mis en position de
+détachement auprès de l'établissement public concerné jusqu'à ce qu'il soit mis fin à ses
+fonctions.
+Il garde son droit à l'avancement à l'Office.
+Il continue d'être affilié au Régime Collectif d'Allocation de Retraite.
+La part patronale est supportée par l'établissement d'accueil.
+A l'expiration du détachement, l'agent détaché regagne obligatoirement l'Office où il occupe
+le premier poste vacant.
+S'il ne peut réintégrer faute de poste vacant correspondant à son cadre d'origine, il continue à
+percevoir de son établissement de détachement, la rémunération correspondant à sa situation
+statutaire durant l'année budgétaire en cours.
+L'Office concerné prend obligatoirement en charge l'agent concerné, à compter de l'année
+suivante, sur l'un des postes budgétaires correspondants.</p></div>
+                    <div class="article-block"><h3>Article 43</h3><p>L'agent titulaire des ORMVA peut, sur demande et après accord du Directeur, être détaché
+auprès des organismes internationaux, pour une durée de trois ans renouvelables.
+En période de détachement, l'agent détaché ne peut prétendre à aucune rémunération de
+l'Office et conserve, toutefois, son droit à l'avancement.
+Il continue d'être affilié au Régime Collectif d'Allocation de Retraite.
+13
+du Budget
+Finances
+Les parts salariales et patronales du régime de retraite et de l'assurance maladie obligatoire
+sont supportés par l'agent concerné pendant toute la durée de son détachement.
+A l'expiration du détachement, l'agent détaché regagne obligatoirement l'ORMVA où il occupe
+le premier poste vacant.</p></div>
+                     <div class="article-block"><h3>Article 44</h3><p>L'agent titulaire est en position de mise en disponibilité lorsque, placé hors de sa catégorie
+d'origine, il continue d'appartenir à cette catégorie mais cesse de bénéficier de ses droits à la
+rémunération, à l'avancement et à la retraite.
+</p></div>
+                      <div class="article-block"><h3>Article 45</h3><p>La mise en disponibilité est prononcée par décision du Directeur à la demande de l'agent. Cette
+dernière conserve les droits acquis à l'ORMVA au jour où sa mise en disponibilité a pris effet.
+</p></div>
+                       <div class="article-block"><h3>Article 46</h3><p>La mise en disponibilité, sur demande de l'agent, ne peut être accordée que dans les cas
+suivants:
+• Accident ou maladie grave du conjoint ou d'un enfant ;
+• Etudes ou recherches présentant un intérêt général incontestable;
+• Convenances personnelles.
+La durée de la mise en disponibilité ne peut excéder trois années dans les deux premiers cas
+visés ci-dessus, et deux années dans le cas de convenances personnelles.
+Ces périodes ne sont renouvelables qu'une fois pour une période égale aux durées susvisées.
+Le renouvellement de la mise en disponibilité pour convenances personnelles est accordé de
+plein droit aux agents qui le demandent au moins deux mois avant l'expiration de période de
+disponibilité.
+L'agent mis en disponibilité pour convenances personnelles ne peut demander sa
+réintégration qu'à l'issue de la première période au moins.
+</p></div>
+                        <div class="article-block"><h3>Article 47</h3><p>Il existe à l'égard du personnel féminin une mise en disponibilité spéciale.
+La mise en disponibilité est accordée de droit à l'agent féminin, sur sa demande, pour élever
+un enfant de moins de cinq ans ou atteint d'une infirmité exigeant des soins continus.
+Cette mise en disponibilité ne peut excéder deux années, mais peut être renouvelée aussi
+longtemps que les conditions requises pour l'obtenir sont remplies.
+Lorsque l'agent féminin a la qualité de chef de famille, elle continue à percevoir les allocations
+familiales dans les conditions prévues par la réglementation en vigueur.
+</p></div>
+                         <div class="article-block"><h3>Article 48</h3><p>La mise en disponibilité peut être accordée, également, sur demande, à l'agent féminin pour
+suivre son mari, si ce dernier est astreint à établir sa résidence habituelle, en raison de sa
+profession, en un lieu éloigné de celui où sa femme exerce ses fonctions.
+Dans ce cas, la durée de la disponibilité prononcée pour une période de deux années
+renouvelables ne peut excéder dix années au total.
+Peut, également, bénéficier des dispositions du premier paragraphe ci-dessus et dans les
+14
+Direction
+du Budget
+dos Financeb
+mêmes conditions, l'époux agent de l'ORMVA qui désire rejoindre le lieu où sa femme exerce
+ses fonctions.
+</p></div>
+                          <div class="article-block"><h3>Article 49</h3><p>L'ORMVA peut, à tout moment, faire procéder aux enquêtes nécessaires pour s'assurer que
+l'activité de l'agent correspond réellement aux motifs pour lesquels il a été placé en position
+de disponibilité.</p></div>
+                           <div class="article-block"><h3>Article 50</h3><p>L'agent mis en disponibilité, sur sa demande, doit solliciter sa réintégration deux mois au
+moins avant l'expiration de la période en cours.
+Cette réintégration est de droit à l'une des trois premières vacances. Jusqu'à ce qu'elle
+intervienne, l'agent est maintenu en disponibilité.
+</p></div>
+                            <div class="article-block"><h3>Article 51</h3><p>L'agent mis en disponibilité, qui ne demande pas sa réintégration dans les délais prévus ou
+qui refuse le poste qui lui est assigné lors de sa réintégration, peut être soit mis à la retraite
+d'office s'il remplit les conditions exigées, soit rayé des cadres par voie de licenciement après
+avis de la commission du personnel.
+u 1er février 1999 relatif au régime du capital décès.</p></div>
+                             <div class="article-block"><h3>Article 52</h3><p>A titre exceptionnel, l'agent peut, sur sa demande et après accord du Directeur, bénéficier d'un
+congé sans solde, accordé une seule fois tous les deux ans, dans la limite d'un mois non
+divisible.
+L'ORMVA est tenu de prélever sur la rémunération due à l'agent, pour le mois suivant la date
+de la fin du congé sans solde, la retenue pour pension de retraite et de prévoyance sociale au
+titre de la période dudit congé.
+</p></div>
+                               <div class="article-block"><h3>Article 53</h3><p> Les agents des ORMVA sont mis en position « sous les drapeaux» conformément à la
+législation en vigueur.</p></div>
+ </div>
+        </div>
+        <div class="titre-section">
+            <div class="chapter-header">
+                <span class="arrow">></span>
+                <h2>Chapitre IX : Réprésentation u personnel</h2>
+            </div>
+            <div class="article-container">
+                <div class="article-block"><h3>Article 54</h3><p> Il est institué au sein de l'Office une représentation du personnel ayant qualité pour
+représenter le personnel au sein des commissions d'avancement et de discipline, et chaque
+fois que l'avis du personnel est requis par le Directeur de l'Office</p></div>
+                <div class="article-block"><h3>Article 55</h3><p>Les représentants du personnel sont élus pour une durée fixée conformément à la
+réglementation en vigueur.
+Ces élections portent sur les deux collèges suivants :
+• Un collège du personnel des agents classés aux échelles de rémunération de 6 à 9 ;
+• Un collège du personnel des agents classés aux échelles de rémunération de 10 et plus.
+Chaque collège sera représenté par trois (03) membres titulaires et trois (03) suppléants.
+Une note interne du Directeur de l'Office fixera :
+15
+Direction
+du Budget
+des Finances<br>
+- La date d'organisation des élections ;<br>
+- Le mode de scrutin ;<br>
+- Le nombre de représentants et de suppléants par collège;<br>
+- Les autres conditions et modalités de déroulement des élections.</p></div>
+                <div class="article-block"><h3>Article 56</h3><p>Sont éligibles les agents statutaires et détachés auprès de l'Office titulaires et n'ayant pas fait
+l'objet d'une sanction disciplinaire du deuxième degré. Sont exclus les agents en disponibilité
+et les contractuels ou ceux qui sont en congé de maladie de longue durée.</p></div>
+                <div class="article-block"><h3>Article 57</h3><p>Une commission du personnel dite paritaire est instituée pour chaque collège par décision du
+Directeur de l'Office. Cette commission est composée des représentants titulaires élus et
+d'autant de membres désignés par la Direction de l'Office. Elle est présidée par l'un des
+membres représentant la Direction. Sa voix devient prépondérante en cas d'égalité des voix.
+La commission ne peut valablement siéger que si elle réunit au moins les trois-quarts de ses
+membres. En cas d'absence d'un représentant titulaire élu, il est remplacé par le suppléant
+disponible.<br>
+Lorsque le quorum n'est pas atteint, une nouvelle convocation est envoyée dans un délai de
+huit jours aux membres de la commission qui siège alors valablement si la moitié de ses
+membres sont présents.<br>
+Chaque commission ne peut examiner que les questions relatives au collège qui la concerne.
+Ces commissions ont un rôle consultatif e t d o n n e n t leur avis s u r :<br>
+- L'avancement du personnel ;<br>
+- Les propositions de sanctions disciplinaires dans les cas prévus par le présent statut</p></div>
+</div>
+        </div>
+        <div class="titre-section">
+            <div class="chapter-header">
+                <span class="arrow">></span>
+                <h2>Chapitre IX : Réprésentation u personnel</h2>
+            </div>
+            <div class="article-container">
+                <div class="article-block"><h3>Article 58</h3><p></p></div>
+<div class="article-block"><h3>Article 59</h3><p>c o m m i s e s s o n t :
+Les sanctions disciplinaires applicables aux agents titulaires suivant la gravité des fautes
+1. Sanctions du premier degré:<br>
+• L'avertissement écrit infligé par le Directeur avec inscription au dossier. Deux
+avertissements écrits, infligés au cours d'une période d'une année, entraînant le
+blâme ;<br>
+• Le blâme infligé par le Directeur avec inscription au dossier ;<br>
+La mise à pied prononcée par le Directeur. Elle est limitée à 10 jours avec privation
+totale ou partielle du traitement.<br>
+Les prestations familiales restent toutefois maintenues.
+2. Sanctions du deuxième degré :<br>
+• L'exclusion temporaire d'une durée maximum d'un mois avec privation totale du
+traitement à l'exception des allocations familiales ;<br>
+• La révocation.<br>
+• Les sanctions du 2ème degré ne sont prononcées que par le Directeur, après avis de
+la Commission paritaire, siégeant en conseil de discipline.<br>
+• Le conseil de discipline évalue la gravité de la faute sur la base des pièces
+constitutives du dossier qui lui sont soumises.</p></div>
+<div class="article-block"><h3>Article 60</h3><p>En cas de faute jugée grave, commise par un agent, qu'il s'agisse d'un manquement à ses
+obligations professionnelles ou d'une infraction de droit commun, le Directeur peut, par
+mesure conservatoire suspendre l'agent de ses fonctions, en attendant que le conseil de
+discipline statue sur son cas.
+La décision de suspension doit préciser si l'agent frappé de cette mesure conserve ou non le
+bénéfice de son traitement, exception faite des prestations à caractère familial.
+</p></div>
+<div class="article-block"><h3>Article 61</h3><p>   L'agent suspendu de ses fonctions doit être traduit devant le conseil de discipline, dans le mois
+qui suit la date de la mesure prise à son encontre.
+Lorsque l'agent n'a subi aucune sanction ou n'a fait l'objet que d'un avertissement ou d'un
+blâme ou, si à l'expiration d'un délai maximum de deux mois, il n'a pas été statué sur son cas,
+il est rétabli dans ses droits à traitement et avancement.
+</p></div>
+<div class="article-block"><h3>Article 62</h3><p>  L'agent appelé à comparaître devant le conseil de discipline, doit être informé de la date de la
+réunion, 15 jours à l'avance, il obtient s'il en fait la demande, communication de son dossier
+individuel et tous les documents annexés à consulter sur place.
+Il peut présenter devant le conseil de discipline des observations écrites ou verbales, citer des
+témoins et se faire défendre ou assister par toute personne de son choix.
+</p></div>
+<div class="article-block"><h3>Article 63</h3><p>Art Au vu des observations écrites produites devant lui et compte tenu, le cas échéant des
+déclarations verbales de l'intéressé et des témoins ainsi que des résultats de l'enquête à
+laquelle il a été éventuellement procédé, le conseil doit émettre son avis motivé sur la sanction
+à prendre à l'encontre de l'agent et transmettre cet avis, pour décision, au Directeur, dans un
+d é l a i m a x i m u m d ' u n m o i s .
+La sanction prononcée ne peut être plus rigoureuse que celle proposée par le conseil de
+discipline.
+La décision de sanction est notifiée à l'agent dans un délai de huit jours.
+Elle est versée ainsi que toutes recommandations ou pièces justifiant la sanction, au dossier
+individuel de l'intéressé.</p></div>
+<div class="article-block"><h3>Article 64</h3><p>En cas de poursuites pénales, le conseil de discipline peut décider de surseoir à émettre son
+avis jusqu'à ce que la décision de la juridiction saisie soit devenue définitive.
+du Budget</p></div>
+<div class="article-block"><h3>Article 65</h3><p>La révocation peut être prononcée d'office sans intervention du conseil de discipline, contre
+tout agent frappé d'une condamnation pour délit ou crime entraînant une peine infamante
+quelle que soit la durée de cette dernière.
+</p></div>
+<div class="article-block"><h3>Article 66</h3><p>L'agent frappé d'une sanction autre que la révocation, peut après cinq années, s'il s'agit d'une
+sanction du 1er degré et dix années pour les autres sanctions, introduire auprès du Directeur,
+une demande d'annulation de la sanction prononcée et de sa suspension de son dossier
+administratif.</p></div>
+  </div>
+        </div>
+        <div class="titre-section">
+            <div class="chapter-header">
+                <span class="arrow">></span>
+                <h2>Chapitre XI : cessationde fonction</h2>
+            </div>
+            <div class="article-container">
+                <div class="article-block"><h3>Article 67</h3><p>La cessation définitive des fonctions entraînant la radiation du personnel d'un ORMVA
+résulte :<br>
+• de la mutation ;<br>
+• de la démission ;<br>
+• du licenciement;<br>
+• de la révocation ;<br>
+• de l'admission à la retraite ;<br>
+• du décès.</p></div>
+<div class="article-block"><h3>Article 68</h3><p>Un agent titulaire d'un ORMVA peut être muté dans un autre ORMVA de son choix, sur sa
+demande et après accord du Directeur de l'Office d'origine et celui du Directeur de l'Office
+d'accueil.
+La mutation intervient après par décision conjointe des directeurs d'Offices concernés.
+L'agent muté conserve dans sa nouvelle affectation, ses droits statutaires acquis à la date de
+sa mutation (grade, échelon, indice, anciennetés, ...).
+</p></div>
+<div class="article-block"><h3>Article 69</h3><p>La démission ne peut résulter que d'une demande écrite et datée formulée par l'intéressé,
+marquant sa volonté non équivoque, de quitter l'Office.
+La demande doit comporter un délai de préavis d'au moins un mois.
+Ce délai ne se confond pas avec les droits éventuels au congé annuel.
+La démission n'a d'effet que si elle est acceptée par le Directeur qui prend sa décision dans le
+délai d'un mois à compter de la date de réception de la demande de démission.
+Le Directeur peut exiger, dans l'intérêt de l'Office que l'agent démissionnaire demeure au
+service de l'ORMVA pour une période maximale de 3 mois, à compter de la date de réception
+de la demande de démission.
+L'acceptation de la démission la rend irrévocable.
+18
+du Budget
+</p></div>
+<div class="article-block"><h3>Article 70</h3><p>Outre les cas prévus par le présent statut, l'agent qui fait preuve d'insuffisance professionnelle
+est licencié.
+Toutefois, il peut être, à sa demande et après accord du Directeur, admis à la retraite lorsqu'il
+remplit les conditions de bénéficier d'une pension conformément à la réglementation en
+vigueur.
+Le licenciement peut être prononcé par le Directeur de l'Office après avis du conseil de
+discipline.</p></div>
+<div class="article-block"><h3>Article 71</h3><p> La révocation est l'acte par lequel le Directeur de l'ORMVA met fin aux fonctions d'un agent
+titulaire et l'exclut du personnel de l'Office après avis du conseil de discipline.
+La révocation ne peut donner lieu à une indemnisation.
+</p></div>
+<div class="article-block"><h3>Article 72</h3><p> L'admission à la retraite des agents de l'ORMVA est prononcée par le Directeur dans les
+conditions prévues par la législation en vigueur.
+</p></div>
+ </div>
+        <div class="titre-section">
+            <div class="chapter-header">
+                <span class="arrow"></span>
+                <h2>Chapitre XII : formation proffestionnel continue</h2>
+            </div>
+            <div class="article-container">
+                <div class="article-block"><h3>Article 73</h3><p>La formation professionnelle continue consiste en toute action de perfectionnement, d'études,
+de stages et de cycles de formations assurés par l'Office au profit de ses agents.
+Cette formation peut être accomplie par les moyens propres de l'ORMVA ou dans des
+institutions ou organismes nationaux ou étrangers au profit des agents sélectionnés à cet effet,
+selon les dispositions du décret n° 2-05-1366 du 29 chaoual 1426 (2 décembre 2005) relatif
+à la formation continue des fonctionnaires et agents de l'Etat.
+La formation doit avoir un lien direct avec l'activité de l'Office.
+Les formations suivies dans le cadre des plans de formation de l'Office sont évaluées, versées
+aux dossiers administratifs des agents et prises en compte dans le déroulement de carrière
+dans les conditions fixées par une décision du Directeur de l'ORMVA.</p></div>
+                <div class="article-block"><h3>Article 74</h3><p> Les agents désignés pour suivre une formation doivent y apporter tous les soins et l'assiduité requis.</p></div>
+                <div class="article-block"><h3>Article 75</h3><p>Les modalités et les conditions qui réglementent la formation sont fixées par instruction
+interne.
+Direction
+d u Budget
+Finar
+19
+</p></div>
+ </div>
+        <div class="titre-section">
+            <div class="chapter-header">
+                <span class="arrow">></span>
+                <h2>Chapitre XIII : Dispositions transitoires et finales </h2>
+            </div>
+            <div class="article-container">
+                <div class="article-block"><h3>Article 76</h3><p>Les agents stagiaires et titulaires des ORMVA, en activité à la date d'entrée en vigueur du
+présent statut sont intégrés dans les cadres du présent statut dans les mêmes grades, échelons
+et indices qu'ils détenaient à la date de leur intégration et conservent leurs anciennetés.
+Les années de services effectuées par les agents susvisés sont considérées comme ayant été
+e f f e c t u é e s d a n s l e s c a d r e s d u n o u v e a u statut.</p></div>
+                  <div class="article-block"><h3>Article 77</h3><p>Le présent statut, qui annule et remplace le règlement provisoire du personnel des ORMVA tel
+qu'il a été modifié et complété, entre en vigueur à compter du 1er Janvier 2025.</p></div>
+
+
+
+
+
+                   
+
+        <!-- ... Les chapitres VIII à XIII peuvent être ajoutés ici sur le même modèle pour un document complet ... -->
+        
+    </div>
+
+<script>function toggleMenu() {
+  const menu = document.getElementById("sideMenu");
+  if (menu.style.width === "250px") {
+    menu.style.width = "0";
+  } else {
+    menu.style.width = "250px";
+  }
+}
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('searchInput');
+    const chapterSections = document.querySelectorAll('.titre-section');
+    const chapterHeaders = document.querySelectorAll('.chapter-header');
+
+    // Accordion Logic
+    chapterHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+            const articleContainer = header.nextElementSibling;
+            const isActive = header.classList.contains('active');
+
+            if (isActive) {
+                articleContainer.style.display = 'none';
+                header.classList.remove('active');
+            } else {
+                articleContainer.style.display = 'block';
+                header.classList.add('active');
+            }
+        });
+    });
+
+    // Real-time Search Logic
+    searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase().trim();
+
+        if (searchTerm === "") {
+            // Reset view if search is cleared
+            chapterSections.forEach(section => {
+                section.style.display = 'block';
+                const container = section.querySelector('.article-container');
+                const header = section.querySelector('.chapter-header');
+                container.style.display = 'none';
+                header.classList.remove('active');
+            });
+            return;
+        }
+
+        // Filter content
+        chapterSections.forEach(section => {
+            const chapterTitle = section.querySelector('h2').textContent.toLowerCase();
+            const articles = section.querySelectorAll('.article-block');
+            let chapterHasMatch = chapterTitle.includes(searchTerm);
+            let articlesVisible = 0;
+
+            articles.forEach(article => {
+                const articleContent = article.textContent.toLowerCase();
+                if (articleContent.includes(searchTerm)) {
+                    article.style.display = 'block';
+                    articlesVisible++;
+                } else {
+                    article.style.display = 'none';
+                }
+            });
+
+            if (chapterHasMatch || articlesVisible > 0) {
+                section.style.display = 'block';
+                section.querySelector('.article-container').style.display = 'block';
+                section.querySelector('.chapter-header').classList.add('active');
+            } else {
+                section.style.display = 'none';
+            }
+        });
+    });
+});
+</script>
+
+</body>
+</html>
